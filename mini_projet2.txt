@@ -1,0 +1,82 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+int main()
+{
+    char motCache[] = {'y', 'o', 'u', 'c', 'o', 'd', 'e'};
+    char mot[] = {'-', '-', '-', '-', '-', '-', '-'};
+    int i;
+    bool existe = false, identiques = false;  // Initialisation de variable pour les conditions
+    int essai = 7, position;
+    char entree;
+
+    printf("****** Jeu de Devinette de Caractères : ******\n");
+    printf("le mot cache est :\n");
+    // Affichage de mot cache :
+    printf("( ");
+    for(i=0; i<7 ;i++){
+        printf("%c ", mot[i]);
+    }
+    printf(" )");
+    printf("\n");
+
+    do {
+        existe = false;  // Réinitialiser à chaque tour
+        
+        printf("veuillez saisir un caractere :\n");
+        scanf(" %c", &entree);
+
+        for(i=0 ; i<7 ;i++){
+            if(motCache[i] == entree){
+                mot[i] = motCache[i];
+                existe = true;
+                position = i;
+            }
+        }
+
+        if(!existe){
+            essai--;
+            printf("!!!! Mauvaise reponse, vous avez %d essaies restants!!!!! \n", essai);
+        }
+        else {
+            printf(" ***** bravo, vous avez devine un caractere du mot cache dans la position %d ****** \n", position);
+        }
+
+        printf("le mot cache est :\n");
+        printf("( ");
+        for(i=0; i<7 ;i++){
+            printf("%c ", mot[i]);
+        }
+        printf(" )");
+        printf("\n");
+
+        // Vérifier si le mot est complet
+        identiques = true;
+        for(i=0 ; i<7 ;i++){
+            if(motCache[i] != mot[i]){
+                identiques = false;
+                break;
+            }
+        }
+
+        if(identiques){
+            printf("**** congratulations, vous avez devine le mot cache correctement !! ******* \n");
+            break;
+        }
+
+    } while(essai > 0);
+
+    if(!identiques && essai == 0){
+        printf("vous avez echoue!!!!\n");
+        printf("Le mot cache etait: ");
+        printf("( ");
+        for(i=0; i<7 ;i++){
+            printf("%c", motCache[i]);
+        }
+        printf(" )");
+        printf("\n");
+    }
+
+    return 0;
+}
